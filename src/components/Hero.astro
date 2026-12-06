@@ -1,0 +1,89 @@
+---
+import Lattice from './Lattice.astro'
+
+// The first screen: the mark on its lattice, the segments gathering around
+// the text, and whatever the page puts under it in the default slot.
+type Props = {
+  // Extra elements the lattice dims behind, as a selector.
+  mask?: string
+}
+
+const { mask = '' } = Astro.props
+---
+
+<section class="hero" id="top">
+  <Lattice anchor=".mark-slot" mask={['.hero-text', mask].filter(Boolean).join(', ')} network />
+
+  <div class="body">
+    <!-- The mark is drawn by the lattice in its own nodes; this keeps its place. -->
+    <div class="mark-slot" role="img" aria-label="Zond"></div>
+
+    <div class="hero-text">
+      <h1>
+        <span>Build</span> <span>your network,</span><br />
+        <span>not firewall</span> <span>zones.</span>
+      </h1>
+
+      <p class="lead">Zond replaces LuCI with a calm, fast interface and an agent that watches the network for you.</p>
+
+      <div class="actions">
+        <slot name="actions" />
+      </div>
+    </div>
+  </div>
+
+  <slot />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    flex: 1;
+    padding: clamp(100px, 15vh, 170px) 0 32px;
+    text-align: center;
+    background: radial-gradient(50rem 32rem at 50% 30%, var(--glow), transparent 70%);
+  }
+
+  /* The field fades out at the bottom rather than ending on a line. */
+  .hero :global(.lattice) {
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+
+  .body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  /* 5×2 marks at the lattice step: 4.5 steps plus a dot. */
+  .mark-slot {
+    width: 94px;
+    height: 29px;
+    margin-bottom: 40px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(44px, 8.4vw, 104px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  h1 span {
+    display: inline-block;
+    animation: blur-in 0.7s var(--ease-out) both;
+  }
+
+  h1 span:nth-of-type(1) { animation-delay: 0.22s; }
+  h1 span:nth-of-type(2) { animation-delay: 0.28s; }
+  h1 span:nth-of-type(3) { animation-delay: 0.36s; }
+  h1 span:nth-of-type(4) { animation-delay: 0.42s; }
+
+  .lead { animation: rise 0.6s 0.52s var(--ease-out) both; }
+  .actions { animation: rise 0.6s 0.6s var(--ease-out) both; }
+
+  @keyframes blur-in { from { opacity: 0; filter: blur(12px); transform: translateY(20px); } }
+</style>

@@ -1,0 +1,84 @@
+---
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import Base from '../layouts/Base.astro'
+
+// The landing: one screen with the hero, three plain facts and the footer.
+const FACTS = [
+  {
+    title: 'One form per task',
+    text: 'A guest network is one form, not a trip through Interfaces, Firewall and Wireless in LuCI.',
+  },
+  {
+    title: 'It tells you first',
+    text: 'Telegram or a webhook when a device joins, the internet drops or someone signs in.',
+  },
+  {
+    title: 'Plain OpenWrt underneath',
+    text: 'Zond writes standard uci config. SSH still works, and LuCI can come back.',
+  },
+]
+---
+
+<Base title="Zond" description="Firmware and web interface for OpenWrt routers.">
+  <Header />
+
+  <main class="screen">
+    <Hero mask=".facts">
+      <Fragment slot="actions">
+        <a class="button primary" href="#">Download</a>
+        <a class="button" href="#">Read the docs</a>
+      </Fragment>
+
+      <div class="facts">
+        {FACTS.map((f) => (
+          <div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </Hero>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  /* The page is one screen: the hero takes what the footer leaves. */
+  .screen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 90px);
+  }
+
+  .facts {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 880px;
+    margin: 72px auto 0;
+    padding: 0 16px;
+    text-align: left;
+    animation: rise 0.6s 0.7s var(--ease-out) both;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 860px) {
+    .facts { grid-template-columns: 1fr; gap: 24px; margin-top: 56px; }
+  }
+</style>

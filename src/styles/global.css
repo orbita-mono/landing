@@ -1,0 +1,114 @@
+@font-face {
+  font-family: 'Geist Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2122, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Geist Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+1E00-1EFF;
+}
+@font-face {
+  font-family: 'Geist Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+
+/* The app's tokens (zond/ui/src/base.css): graphite and off-white. The only
+   colour comes from the product itself: the map's node tints and status green. */
+:root {
+  --background: #fafaf8;
+  --foreground: #14181f;
+  --card: #ffffff;
+  --muted: #efefeb;
+  --muted-foreground: #62666e;
+  --border: #e2e2dc;
+  --primary: #14181f;
+  --primary-foreground: #fafaf8;
+  --glow: #ffffff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --page: 1120px;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #14181f;
+  --foreground: #e8e8e3;
+  --card: #1a1f27;
+  --muted: #232932;
+  --muted-foreground: #9a9ea6;
+  --border: #2a303a;
+  --primary: #e8e8e3;
+  --primary-foreground: #14181f;
+  --glow: #222833;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a { color: inherit; }
+
+.lead {
+  max-width: 34rem;
+  margin: 24px auto 0;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s;
+}
+
+.button:hover { transform: translateY(-1px); }
+
+.button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--foreground) 60%, transparent);
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

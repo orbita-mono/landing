@@ -1,0 +1,34 @@
+---
+// The Zond mark, the same 5×2 dots on the 60° lattice as in the app
+// (zond/brand/mkmark.py, zond-mark-compact).
+type Props = {
+  class?: string
+}
+
+const { class: className } = Astro.props
+
+const STEP = 10
+const R = 3.6
+const SIN = Math.sin(Math.PI / 3)
+const [cols, rows] = [4, 1]
+
+const dots: { x: number; y: number; i: number }[] = []
+
+for (let i = 0; i <= cols; i++) {
+  for (let j = 0; j <= rows; j++) {
+    dots.push({ x: (i + j / 2) * STEP, y: -j * SIN * STEP, i: i + j })
+  }
+}
+
+const minY = Math.min(...dots.map((d) => d.y))
+const width = (cols + rows / 2) * STEP + 2 * R
+const height = rows * SIN * STEP + 2 * R
+---
+
+<svg class={className} viewBox={`0 0 ${width.toFixed(2)} ${height.toFixed(2)}`} aria-hidden="true">
+  <g fill="currentColor">
+    {dots.map((d) => (
+      <circle cx={(d.x + R).toFixed(2)} cy={(d.y - minY + R).toFixed(2)} r={R} style={`--i:${d.i}`} />
+    ))}
+  </g>
+</svg>
