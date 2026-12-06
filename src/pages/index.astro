@@ -2,6 +2,7 @@
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
+import Install from '../components/Install.astro'
 import Base from '../layouts/Base.astro'
 
 // The landing: one screen with the hero, three plain facts and the footer.
@@ -27,8 +28,7 @@ const FACTS = [
   <main class="screen">
     <Hero mask=".facts">
       <Fragment slot="actions">
-        <a class="button primary" href="#">Download</a>
-        <a class="button" href="#">Read the docs</a>
+        <Install />
       </Fragment>
 
       <div class="facts">

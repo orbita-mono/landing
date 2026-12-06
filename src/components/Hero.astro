@@ -57,6 +57,9 @@ const { mask = '' } = Astro.props
     padding: 0 16px;
   }
 
+  /* The install command does not wrap; it scrolls inside its box instead. */
+  .hero-text { max-width: 100%; }
+
   /* 5×2 marks at the lattice step: 4.5 steps plus a dot. */
   .mark-slot {
     width: 94px;
