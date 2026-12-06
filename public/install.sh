@@ -21,6 +21,7 @@ REPO=orbita-mono/releases
 API="https://api.github.com/repos/$REPO/releases/latest"
 MIRROR=https://zond.s26.dev/releases
 TMP=/tmp/zond-install
+NO_GITHUB=
 
 say() {
 	printf '%s\n' "$*"
@@ -111,9 +112,13 @@ download() {
 		url="$(asset_url "$name")"
 		[ -n "$url" ] || fail "no link for $name"
 
-		wget -qO "$TMP/$name" "$url" ||
-			wget -qO "$TMP/$name" "$MIRROR/$VERSION/$name" ||
-			fail "cannot download $name"
+		# Once GitHub fails it is not asked again: every try waits out a timeout.
+		if [ -z "$NO_GITHUB" ] && wget -qO "$TMP/$name" "$url"; then
+			continue
+		fi
+
+		NO_GITHUB=1
+		wget -qO "$TMP/$name" "$MIRROR/$VERSION/$name" || fail "cannot download $name"
 	done
 
 	(cd "$TMP" && grep -E " \*?($ZOND|$AGENT)\$" SHA256SUMS | sha256sum -c -s) ||
