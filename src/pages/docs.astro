@@ -1,0 +1,182 @@
+---
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Base from '../layouts/Base.astro'
+
+// Everything the interface itself cannot show: what a router needs, what the
+// install changes, how updates come, and the way back to LuCI.
+const INSTALL = 'wget -qO- https://zond.s26.dev/install.sh | sh'
+const DRY_RUN = 'wget -qO- https://zond.s26.dev/install.sh | ZOND_DRY_RUN=1 sh'
+const RELEASES = 'https://github.com/orbita-mono/releases/releases/latest'
+---
+
+<Base title="Zond docs" description="Install Zond on an OpenWrt router, update it, and go back to LuCI.">
+  <Header />
+
+  <main class="docs">
+    <h1>Docs</h1>
+
+    <nav class="toc">
+      <a href="#requirements">Requirements</a>
+      <a href="#install">Install</a>
+      <a href="#changes">What changes</a>
+      <a href="#updates">Updates</a>
+      <a href="#notifications">Notifications</a>
+      <a href="#remove">Back to LuCI</a>
+      <a href="#trouble">Trouble</a>
+    </nav>
+
+    <section id="requirements">
+      <h2>Requirements</h2>
+      <ul>
+        <li>OpenWrt 25.12 with apk, or 24.10 with opkg.</li>
+        <li>One of the architectures Zond is built for: <code>aarch64_cortex-a53</code>, <code>mips_24kc</code>, <code>mipsel_24kc</code>.</li>
+        <li>Internet on the router: missing dependencies come from the OpenWrt package feeds.</li>
+        <li>SSH access as root.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>Run over SSH on the router:</p>
+      <pre><code>{INSTALL}</code></pre>
+      <p>
+        The script takes the latest release, picks the packages for the router's package manager and
+        architecture, checks them against the release's <code>SHA256SUMS</code> and installs zond and
+        zond-agent.
+      </p>
+      <p>To download and check everything without installing:</p>
+      <pre><code>{DRY_RUN}</code></pre>
+      <p>
+        By hand: take <code>zond</code> and the <code>zond-agent</code> for your architecture from
+        the <a href={RELEASES}>latest release</a>, compare them with <code>SHA256SUMS</code>, then
+      </p>
+      <pre><code>apk add --allow-untrusted ./zond-*.apk</code></pre>
+      <p>or, on opkg, <code>opkg install ./zond_*.ipk ./zond-agent_*.ipk</code>.</p>
+      <p>Then open <code>http://&lt;router address&gt;/</code> and sign in with the root password, the same as for SSH.</p>
+    </section>
+
+    <section id="changes">
+      <h2>What changes</h2>
+      <ul>
+        <li>Zond takes port 80. LuCI, if installed, stays on port 8080.</li>
+        <li>Settings are plain uci config: <code>uci show</code> and LuCI see what Zond writes.</li>
+        <li>zond-agent runs as a service: <code>/etc/init.d/zond-agent</code>.</li>
+        <li>SSH and the rest of the system stay as they were.</li>
+      </ul>
+    </section>
+
+    <section id="updates">
+      <h2>Updates</h2>
+      <p>
+        The router never updates by itself. System → Firmware checks for a new Zond release, shows its
+        changelog, and installs it when you accept. The packages are checked against the
+        release's <code>SHA256SUMS</code>.
+      </p>
+      <p>Zond also checks in the background: a dot appears in the menu, and a notification goes out if you turned it on.</p>
+    </section>
+
+    <section id="notifications">
+      <h2>Notifications</h2>
+      <p>
+        System → Notifications sends events to Telegram through your own bot, or to a webhook: internet down
+        and back, a switch to another uplink, a new device, a sign-in from a new address, failed sign-ins,
+        a VPN going down, storage, memory or temperature, a router restart and a Zond update.
+      </p>
+    </section>
+
+    <section id="remove">
+      <h2>Back to LuCI</h2>
+      <pre><code>apk del zond-agent zond</code></pre>
+      <p>or <code>opkg remove zond-agent zond</code>. LuCI comes back to port 80; the uci config stays.</p>
+    </section>
+
+    <section id="trouble">
+      <h2>Trouble</h2>
+      <p>If the page does not open or a section fails to load, sign in over SSH:</p>
+      <ul>
+        <li><code>ubus list zond</code> must list the object. If it does not, rpcd could not load Zond: <code>logread | grep -i zond</code> shows why.</li>
+        <li><code>/etc/init.d/rpcd restart</code> and <code>/etc/init.d/zond-agent restart</code> bring both parts back.</li>
+        <li>LuCI on port 8080 still works while Zond does not.</li>
+      </ul>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .docs {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 120px 16px 64px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  .toc a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+
+  .toc a:hover { color: var(--foreground); }
+
+  section {
+    margin-top: 48px;
+    scroll-margin-top: 80px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  p, li {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  p { margin: 12px 0 0; }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  li + li { margin-top: 6px; }
+
+  a { text-underline-offset: 3px; }
+
+  code {
+    font-family: 'Geist Mono Variable', ui-monospace, monospace;
+    font-size: 0.875em;
+  }
+
+  pre {
+    margin: 12px 0 0;
+    padding: 12px 16px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    scrollbar-width: none;
+  }
+
+  pre code { font-size: 14px; }
+</style>
