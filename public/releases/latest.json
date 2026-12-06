@@ -1,0 +1,54 @@
+{
+  "tag_name": "v0.28.0",
+  "name": "Zond 0.28.0",
+  "body": "- Zond checks GitHub for new versions and shows the changes. An update\n  installs only when you accept it, from the Firmware page.\n- Notifications can tell you when a new version of Zond is out.\n- One version number for the Zond package and the Zond agent.\n",
+  "html_url": "https://github.com/orbita-mono/releases/releases/tag/v0.28.0",
+  "published_at": "2026-12-06T17:35:21Z",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "size": 802,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/SHA256SUMS"
+    },
+    {
+      "name": "zond-0.28.0-r1.apk",
+      "size": 531764,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-0.28.0-r1.apk"
+    },
+    {
+      "name": "zond-agent-0.28.0-r1_aarch64_cortex-a53.apk",
+      "size": 770981,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-agent-0.28.0-r1_aarch64_cortex-a53.apk"
+    },
+    {
+      "name": "zond-agent-0.28.0-r1_mipsel_24kc.apk",
+      "size": 740462,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-agent-0.28.0-r1_mipsel_24kc.apk"
+    },
+    {
+      "name": "zond-agent-0.28.0-r1_mips_24kc.apk",
+      "size": 743002,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-agent-0.28.0-r1_mips_24kc.apk"
+    },
+    {
+      "name": "zond-agent_0.28.0-r1_aarch64_cortex-a53.ipk",
+      "size": 771374,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-agent_0.28.0-r1_aarch64_cortex-a53.ipk"
+    },
+    {
+      "name": "zond-agent_0.28.0-r1_mipsel_24kc.ipk",
+      "size": 740782,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-agent_0.28.0-r1_mipsel_24kc.ipk"
+    },
+    {
+      "name": "zond-agent_0.28.0-r1_mips_24kc.ipk",
+      "size": 745844,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond-agent_0.28.0-r1_mips_24kc.ipk"
+    },
+    {
+      "name": "zond_0.28.0-r1_all.ipk",
+      "size": 529543,
+      "browser_download_url": "https://zond.s26.dev/releases/0.28.0/zond_0.28.0-r1_all.ipk"
+    }
+  ]
+}

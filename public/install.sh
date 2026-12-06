@@ -7,7 +7,8 @@
 # package and the zond agent built for this router's package manager (apk on
 # OpenWrt 25.12, opkg on 24.10) and architecture, checks them against the
 # release's SHA256SUMS, and installs both. Missing dependencies come from the
-# OpenWrt package feeds, so the router needs the internet.
+# OpenWrt package feeds, so the router needs the internet. Where github.com
+# does not open, the same files come from the mirror on zond.s26.dev.
 #
 # Zond takes port 80; LuCI, if installed, moves to port 8080. Back to LuCI:
 #   apk del zond-agent zond      (opkg: opkg remove zond-agent zond)
@@ -18,6 +19,7 @@
 
 REPO=orbita-mono/releases
 API="https://api.github.com/repos/$REPO/releases/latest"
+MIRROR=https://zond.s26.dev/releases
 TMP=/tmp/zond-install
 
 say() {
@@ -62,7 +64,9 @@ find_target() {
 # VERSION and the asset names of the latest release.
 find_release() {
 	RELEASE="$TMP/release.json"
-	wget -qO "$RELEASE" "$API" || fail "cannot reach GitHub; is the router online?"
+	wget -qO "$RELEASE" "$API" ||
+		wget -qO "$RELEASE" "$MIRROR/latest.json" ||
+		fail "cannot reach GitHub or the mirror; is the router online?"
 
 	TAG="$(jsonfilter -i "$RELEASE" -e '@.tag_name')"
 	VERSION="${TAG#v}"
@@ -107,7 +111,9 @@ download() {
 		url="$(asset_url "$name")"
 		[ -n "$url" ] || fail "no link for $name"
 
-		wget -qO "$TMP/$name" "$url" || fail "cannot download $name"
+		wget -qO "$TMP/$name" "$url" ||
+			wget -qO "$TMP/$name" "$MIRROR/$VERSION/$name" ||
+			fail "cannot download $name"
 	done
 
 	(cd "$TMP" && grep -E " \*?($ZOND|$AGENT)\$" SHA256SUMS | sha256sum -c -s) ||
